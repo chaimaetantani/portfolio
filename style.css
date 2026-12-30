@@ -1,0 +1,1586 @@
+/* Style de la page */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body.page-cv {
+        background: white;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .btn-cv {
+        display: none;
+    }
+
+    .cv-actions {
+        display: none;
+    }
+
+    .cv-document {
+        width: 210mm;
+        max-width: none;
+        min-height: 297mm;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .cv-grille {
+        grid-template-columns: 260px minmax(0, 1fr);
+        min-height: 297mm;
+    }
+
+    .cv-colonne-gauche {
+        padding: 12mm 8mm;
+        background-color: #E8ECF1 !important;
+    }
+
+    .cv-colonne-droite {
+        padding: 0 10mm 10mm;
+        background-color: white !important;
+    }
+
+    .cv-photo {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 8mm;
+    }
+
+    .cv-entete {
+        padding-top: 10mm;
+    }
+
+    .cv-entete h1 {
+        font-size: 24pt;
+    }
+
+    .cv-document h2 {
+        font-size: 13pt;
+        border-bottom-color: #17365D !important;
+    }
+
+    .cv-document h3 {
+        font-size: 10pt;
+    }
+
+    .cv-document p,
+    .cv-document li {
+        font-size: 8.5pt;
+        line-height: 1.35;
+    }
+
+    .cv-experience,
+    .cv-document article {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8e7;
+    margin: 0;
+}
+
+.portfolio {
+    font-size: 18px;
+}
+
+/* Style de l'en-tête */
+header {
+    background-color: #0f2344;
+    color: white;
+}
+
+/* Suppression de l'espace entre le menu et l'Accueil */
+header h1 {
+    margin: 0;
+}
+
+/* Menu fixe sur une seule bande */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #0f2344;
+    z-index: 1000;
+}
+
+/* Contenu du menu */
+.nav-contenu {
+    display: flex;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+/* Logo doré */
+.logo {
+    color: #c9a45c;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+    border: 0;
+}
+
+/* Liste du menu */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+/* Couleur des liens du menu */
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Couleur dorée au survol des liens */
+nav a:hover {
+    color: #c9a45c;
+}
+
+/* Lien de la section visible */
+nav a.active {
+    color: #c9a45c;
+}
+
+/* Bouton doré Télécharger CV */
+.bouton-cv {
+    background-color: #c9a45c;
+    color: #0f2344 !important;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+/* Bouton du menu sur téléphone */
+.menu-toggle {
+    display: none;
+}
+
+/* Couleur des titres de section */
+h2 {
+    color: #0f2344;
+}
+
+/* Titres avec espace pour le menu fixe */
+section[id],
+h2 {
+    scroll-margin-top: 90px;
+}
+
+/* Fond de la section Accueil avec voile bleu marine */
+#accueil {
+    background-image: linear-gradient(rgba(15, 35, 68, 0.75), rgba(15, 35, 68, 0.75)), url("images/fond.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Mise en page de la section Accueil */
+.accueil-contenu {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 40px);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    gap: 50px;
+    box-sizing: border-box;
+}
+
+/* Photo agrandie avec bordure dorée */
+.accueil-contenu > img {
+    width: 320px;
+    border: 4px solid #c9a45c;
+    border-radius: 50%;
+}
+
+/* Texte de la section Accueil */
+.accueil-texte {
+    color: white;
+}
+
+/* Bouton Découvrir mon parcours */
+.bouton-decouvrir {
+    display: inline-block;
+    background-color: #c9a45c;
+    color: #0f2344;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.bouton-voir-cv {
+    margin-left: 10px;
+}
+
+/* Titres dorés de la section Accueil */
+#accueil h1,
+#accueil h2 {
+    color: #c9a45c;
+}
+
+/* Titre Accueil masqué */
+#accueil > h2 {
+    display: none;
+}
+
+/* Nom agrandi */
+#accueil h1 {
+    font-size: 42px;
+}
+
+/* Contenu centré des sections */
+.section-contenu {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* Section À propos */
+.apropos-section {
+    width: 100%;
+    padding: 70px 20px;
+    background-color: #FBF8F2;
+    box-sizing: border-box;
+}
+
+.apropos-contenu {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.apropos-etiquette {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #12284A;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.apropos-etiquette span {
+    width: 45px;
+    height: 3px;
+    background-color: #C9A050;
+}
+
+.apropos-entete h2 {
+    max-width: 820px;
+    margin: 18px 0 14px;
+    color: #12284A;
+    font-size: 42px;
+    line-height: 1.15;
+}
+
+.apropos-entete > p {
+    max-width: 850px;
+    margin: 0 0 38px;
+    color: #56657A;
+    line-height: 1.6;
+}
+
+.apropos-grille {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.apropos-profil {
+    padding: 32px;
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 35, 68, 0.08);
+}
+
+.apropos-profil h3 {
+    margin: 0 0 18px;
+    color: #12284A;
+    font-size: 24px;
+}
+
+.apropos-profil p {
+    margin: 0;
+    color: #56657A;
+    line-height: 1.7;
+}
+
+.apropos-cartes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.apropos-carte {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 145px;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(18, 40, 74, 0.06);
+    box-sizing: border-box;
+}
+
+.apropos-carte strong {
+    margin-bottom: 8px;
+    color: #12284A;
+    font-size: 22px;
+}
+
+.apropos-carte span {
+    color: #56657A;
+    line-height: 1.35;
+}
+
+.apropos-carte-bleu {
+    background-color: #F5ECE1;
+}
+
+.apropos-carte-dore {
+    background-color: #F5ECE1;
+}
+
+.apropos-carte-beige {
+    background-color: #F5ECE1;
+}
+
+.apropos-carte-gris {
+    background-color: #F5ECE1;
+}
+
+/* Cartes Formation et Expériences l'une sous l'autre */
+.timeline-cartes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* Carte de chronologie */
+.carte-timeline {
+    width: 100%;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+/* Formation et Compétences côte à côte */
+.formation-competences {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.formation-competences-colonne {
+    width: 100%;
+    max-width: none;
+    padding: 25px;
+}
+
+/* Liste chronologique */
+.carte-timeline ul {
+    list-style: none;
+    padding-left: 20px;
+    border-left: 2px solid #0f2344;
+}
+
+/* Points dorés de la chronologie */
+.carte-timeline li {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+/* Point doré placé sur la ligne */
+.carte-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background-color: #c9a45c;
+    border-radius: 50%;
+}
+
+/* Tâches détaillées sous chaque expérience */
+.carte-timeline .experience-taches {
+    list-style: disc;
+    padding-left: 20px;
+    border-left: none;
+}
+
+.carte-timeline .experience-taches li {
+    position: static;
+    margin: 5px 0;
+}
+
+.carte-timeline .experience-taches li::before {
+    display: none;
+}
+
+/* Grille des compétences */
+.competences-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Page CV */
+.page-cv {
+    background-color: #f4f6f8;
+}
+
+.cv-actions {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background-color: #0f2344;
+}
+
+.cv-actions a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 5px;
+    background-color: #17365D;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-cv {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 5px;
+    background-color: #17365D;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cv-download-pdf,
+.cv-download-word {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 5px;
+    border: 0;
+    background-color: #17365D;
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.cv-document {
+    width: calc(100% - 40px);
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0;
+    background-color: white;
+    box-sizing: border-box;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.cv-entete {
+    padding: 38px 0 24px;
+    background-color: white;
+    text-align: left;
+}
+
+.cv-photo {
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 28px;
+    border: 5px solid white;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.cv-entete h1 {
+    margin: 0;
+    color: #17365D;
+    font-size: 2.8rem;
+    line-height: 1.05;
+}
+
+.cv-entete p {
+    margin: 8px 0 0;
+    color: #17365D;
+    font-weight: bold;
+}
+
+.cv-grille {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 0;
+    margin-top: 0;
+}
+
+.cv-colonne-gauche {
+    padding: 38px 28px;
+    background-color: #E8ECF1;
+    box-sizing: border-box;
+}
+
+.cv-colonne-droite {
+    padding: 0 38px 38px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.cv-document h2 {
+    margin-top: 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #17365D;
+    color: #17365D;
+}
+
+.cv-document h3 {
+    margin-bottom: 5px;
+    color: #17365D;
+}
+
+.cv-document h3.formation-line {
+    color: #000000;
+    font-weight: normal;
+}
+
+.cv-document h3.formation-line .formation-date {
+    color: #17365D;
+    font-weight: bold;
+}
+
+.cv-document p,
+.cv-document li {
+    line-height: 1.55;
+}
+
+.cv-document ul {
+    padding-left: 20px;
+}
+
+.cv-contact {
+    list-style: none;
+    padding: 0;
+    font-size: .82rem;
+}
+
+.cv-contact a {
+    color: #17365D;
+}
+
+.cv-contact li:first-child {
+    white-space: nowrap;
+}
+
+.cv-experience {
+    margin-bottom: 28px;
+}
+
+.cv-experience p {
+    margin-top: 0;
+}
+
+/* Petites cartes de compétences */
+.competences-grille li {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+/* Langues sous les compétences */
+.langues-liste {
+    list-style: none;
+    padding: 0;
+}
+
+/* Cartes des langues */
+.langues-liste li {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+/* Carte du Projet PFE */
+.projet-carte {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Photo du Projet PFE */
+.projet-carte > img {
+    width: 45%;
+}
+
+/* Texte du Projet PFE */
+.projet-texte {
+    width: 55%;
+}
+
+/* Contact sur fond bleu marine */
+#contact {
+    background-color: #0f2344;
+    color: white;
+}
+
+/* Texte du contact en blanc */
+#contact h2,
+#contact a {
+    color: white;
+}
+
+/* Pied de page bleu marine */
+footer {
+    background-color: #0f2344;
+    color: white;
+    text-align: center;
+    padding: 10px 20px 0;
+}
+
+/* Suppression de la bande claire au-dessus du pied de page */
+footer p {
+    margin: 0;
+}
+
+/* Adaptation des images au téléphone */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mise en page mobile */
+@media (max-width: 600px) {
+    .apropos-section {
+        padding: 55px 20px;
+    }
+
+    .apropos-entete h2 {
+        font-size: 32px;
+    }
+
+    .apropos-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .apropos-cartes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .apropos-carte {
+        min-height: 120px;
+    }
+
+    .accueil-contenu {
+        flex-direction: column;
+    }
+
+    .timeline-cartes {
+        grid-template-columns: 1fr;
+    }
+
+    .formation-competences {
+        grid-template-columns: 1fr;
+    }
+
+    .projet-carte {
+        flex-direction: column;
+    }
+
+    .projet-carte > img,
+    .projet-texte {
+        width: 100%;
+    }
+
+    .competences-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-contenu {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+        background-color: #c9a45c;
+        color: #0f2344;
+        border: 0;
+        padding: 8px 12px;
+        border-radius: 5px;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding: 0;
+    }
+
+    nav ul.open {
+        display: flex;
+    }
+
+    .bouton-voir-cv {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .cv-actions {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+    }
+
+    .cv-actions a {
+        text-align: center;
+    }
+
+    .cv-download-pdf,
+    .cv-download-word {
+        width: 100%;
+    }
+
+    .cv-document {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        padding: 24px 18px;
+    }
+
+    .cv-photo {
+        width: 200px;
+        height: 200px;
+    }
+
+    .cv-grille {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .cv-colonne-gauche {
+        padding-right: 0;
+        padding-bottom: 25px;
+        border-right: 0;
+        border-bottom: 2px solid #c9a45c;
+    }
+}
+
+/* Nouveau design portfolio */
+:root {
+    --navy: #0f2344;
+    --navy-light: #17365d;
+    --gold: #c9a45c;
+    --cream: #f8f1e4;
+    --cream-light: #fffaf1;
+    --ink: #26364a;
+    --muted: #657184;
+}
+
+body.portfolio {
+    background: var(--cream-light);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+body.portfolio .site-header {
+    background: transparent;
+}
+
+body.portfolio nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 35, 68, .96);
+    z-index: 1000;
+}
+
+body.portfolio .nav-contenu {
+    max-width: 1180px;
+    min-height: 68px;
+    padding: 0 24px;
+}
+
+body.portfolio .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+body.portfolio nav ul {
+    gap: 22px;
+}
+
+body.portfolio nav a {
+    color: white;
+    font-size: 14px;
+}
+
+body.portfolio nav a:hover,
+body.portfolio nav a.active {
+    color: var(--gold);
+}
+
+body.portfolio .hero {
+    min-height: 760px;
+    display: flex;
+    align-items: center;
+    background-image: linear-gradient(90deg, rgba(15,35,68,.96), rgba(15,35,68,.82)), url("images/fond.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+body.portfolio .hero-contenu {
+    display: grid;
+    grid-template-columns: .82fr 1.18fr;
+    align-items: center;
+    gap: 65px;
+    width: calc(100% - 48px);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 120px 0 65px;
+}
+
+body.portfolio .hero-photo {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+body.portfolio .hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: -16px 16px 16px -16px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+}
+
+body.portfolio .hero-photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 470px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 7px solid var(--cream);
+}
+
+body.portfolio .hero-etiquette {
+    margin: 0 0 16px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+
+body.portfolio .hero-texte h1 {
+    margin: 0;
+    color: white;
+    font-size: clamp(48px, 6vw, 78px);
+    line-height: 1;
+}
+
+body.portfolio .hero-titre {
+    margin: 18px 0;
+    color: var(--gold);
+    font-size: clamp(23px, 3vw, 34px);
+    font-weight: bold;
+}
+
+body.portfolio .hero-intro {
+    max-width: 690px;
+    color: #e7edf4;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+body.portfolio .hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+body.portfolio .bouton-decouvrir {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+body.portfolio .bouton-voir-cv {
+    margin-left: 10px;
+}
+
+body.portfolio .section {
+    padding: 85px 0;
+}
+
+body.portfolio main {
+    display: flex;
+    flex-direction: column;
+}
+
+body.portfolio .hero {
+    order: 0;
+}
+
+body.portfolio .apropos-section {
+    order: 1;
+}
+
+body.portfolio .parcours-section {
+    order: 2;
+}
+
+body.portfolio .competences-section {
+    order: 3;
+}
+
+body.portfolio .projet-section {
+    order: 4;
+}
+
+body.portfolio .section-contenu {
+    width: calc(100% - 48px);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+body.portfolio .section-titre {
+    margin-bottom: 38px;
+}
+
+body.portfolio .section-titre span,
+body.portfolio .projet-etiquette,
+body.portfolio .contact-etiquette {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+body.portfolio .section-titre h2 {
+    margin: 8px 0 0;
+    color: var(--navy);
+    font-size: clamp(34px, 4vw, 48px);
+}
+
+body.portfolio .apropos-section {
+    background: var(--cream-light);
+}
+
+body.portfolio .apropos-grille {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 45px;
+}
+
+body.portfolio .apropos-texte {
+    padding: 38px;
+    background: white;
+    border-left: 5px solid var(--gold);
+    box-shadow: 0 10px 35px rgba(15,35,68,.08);
+}
+
+body.portfolio .apropos-texte p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+body.portfolio .apropos-texte blockquote {
+    margin: 28px 0 0;
+    padding: 22px 0 0;
+    border-top: 1px solid #e6dcc9;
+    color: var(--navy);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+
+body.portfolio .competences-section {
+    background: var(--navy);
+    padding: 40px 0;
+}
+
+body.portfolio .competences-bandeau {
+    display: grid;
+    grid-template-columns: 280px 1px 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+body.portfolio .competences-intro {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+}
+
+body.portfolio .competences-intro > svg {
+    width: 40px;
+    height: 40px;
+    fill: var(--gold);
+}
+
+body.portfolio .competences-intro h2 {
+    margin: 0 0 6px;
+    color: white;
+    font-size: 36px;
+}
+
+body.portfolio .competences-intro p {
+    margin: 0;
+    color: #dbe3ec;
+    line-height: 1.45;
+}
+
+body.portfolio .competences-separator {
+    grid-column: 2;
+    width: 1px;
+    height: 100%;
+    align-self: stretch;
+    background: var(--gold);
+}
+
+body.portfolio .competences-ligne {
+    grid-column: 3;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+}
+
+body.portfolio .competences-ligne article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+body.portfolio .competence-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: var(--cream);
+}
+
+body.portfolio .competence-icon svg {
+    width: 40px;
+    height: 40px;
+    fill: var(--navy);
+}
+
+body.portfolio .competences-ligne h3 {
+    margin: 0;
+    color: white;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+body.portfolio .parcours-section {
+    background: var(--cream);
+}
+
+body.portfolio .parcours-grille {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+body.portfolio .formation-langues-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+    order: 2;
+}
+
+body.portfolio .timeline-carte {
+    padding: 34px;
+    background: white;
+    box-shadow: 0 8px 28px rgba(15,35,68,.08);
+}
+
+body.portfolio .experiences-carte {
+    order: 1;
+}
+
+body.portfolio .formation-carte {
+    order: 2;
+}
+
+body.portfolio .langues-carte {
+    order: 3;
+}
+
+body.portfolio .section-titre.compact {
+    margin-bottom: 24px;
+}
+
+body.portfolio .section-titre.compact h2 {
+    font-size: 30px;
+}
+
+body.portfolio .timeline-liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.portfolio .timeline-liste li {
+    position: relative;
+    padding: 0 0 20px 24px;
+    border-left: 2px solid #dfd4c1;
+}
+
+body.portfolio .timeline-liste li::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+body.portfolio .timeline-liste strong,
+body.portfolio .timeline-liste span {
+    display: block;
+}
+
+body.portfolio .timeline-liste strong {
+    margin-bottom: 5px;
+    color: var(--navy);
+}
+
+body.portfolio .timeline-liste span {
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+body.portfolio .experiences-carte {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+body.portfolio .experience-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+body.portfolio .experience-card {
+    display: grid;
+    grid-template-columns: 150px 1fr 120px;
+    gap: 24px;
+    padding: 24px 28px 24px 32px;
+    border-left: 7px solid var(--gold);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(15,35,68,.08);
+}
+
+body.portfolio .experience-logo {
+    width: 120px;
+    height: 80px;
+    align-self: center;
+    justify-self: end;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+body.portfolio .experience-card:nth-child(even) {
+    border-left-color: var(--navy);
+}
+
+body.portfolio .experience-date {
+    color: var(--navy);
+    font-weight: bold;
+    line-height: 1.45;
+}
+
+body.portfolio .experience-content h3 {
+    margin: 0 0 5px;
+    color: var(--navy);
+    font-size: 20px;
+}
+
+body.portfolio .experience-organisme {
+    margin: 0 0 10px;
+    color: #7b8492;
+    font-weight: bold;
+}
+
+body.portfolio .experience-content p:last-child {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+body.portfolio .projet-section {
+    background: white;
+}
+
+body.portfolio .projet-contact-grille {
+    display: grid;
+    grid-template-columns: 1.35fr .65fr;
+    gap: 28px;
+}
+
+body.portfolio .projet-carte {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 28px;
+    padding: 32px;
+    background: var(--cream);
+}
+
+body.portfolio .projet-images {
+    display: grid;
+    gap: 12px;
+}
+
+body.portfolio .projet-images img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+body.portfolio .projet-contenu h2 {
+    margin: 12px 0 18px;
+    color: var(--navy);
+    font-size: 32px;
+}
+
+body.portfolio .projet-contenu p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+body.portfolio .projet-methodes {
+    color: var(--navy) !important;
+    font-weight: bold;
+}
+
+body.portfolio .contact-carte {
+    padding: 36px;
+    background: var(--navy);
+    color: white;
+}
+
+body.portfolio .contact-carte h2 {
+    margin: 10px 0 16px;
+    color: white;
+    font-size: 36px;
+}
+
+body.portfolio .contact-carte p {
+    color: #dbe3ec;
+    line-height: 1.6;
+}
+
+body.portfolio .contact-carte ul {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.portfolio .contact-carte li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,.18);
+}
+
+body.portfolio .contact-carte li span {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+body.portfolio .contact-carte a,
+body.portfolio .contact-carte strong {
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+body.portfolio .contact-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+body.portfolio .contact-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 48px;
+    padding: 8px;
+    border: 2px solid var(--gold);
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.portfolio .contact-actions a:nth-child(2) {
+    background: transparent;
+    color: var(--gold);
+}
+
+body.portfolio .contact-actions svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+body.portfolio footer {
+    background: #09182d;
+    color: #dbe3ec;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 900px) {
+    body.portfolio .hero-contenu {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-top: 115px;
+    }
+
+    body.portfolio .hero-photo {
+        max-width: 330px;
+    }
+
+    body.portfolio .hero-photo img {
+        height: 380px;
+    }
+
+    body.portfolio .hero-texte {
+        text-align: center;
+    }
+
+    body.portfolio .hero-actions {
+        justify-content: center;
+    }
+
+    body.portfolio .apropos-grille,
+    body.portfolio .parcours-grille,
+    body.portfolio .projet-contact-grille {
+        grid-template-columns: 1fr;
+    }
+
+    body.portfolio .formation-langues-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.portfolio .competences-bandeau {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    body.portfolio .competences-separator {
+        grid-column: 1;
+        width: 100%;
+        height: 1px;
+    }
+
+    body.portfolio .competences-ligne {
+        grid-column: 1;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    body.portfolio .projet-carte {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    body.portfolio .nav-contenu {
+        flex-wrap: wrap;
+        padding: 10px 18px;
+    }
+
+    body.portfolio .menu-toggle {
+        display: block;
+        margin-left: auto;
+        background: var(--gold);
+        color: var(--navy);
+        border: 0;
+        padding: 8px 12px;
+        border-radius: 5px;
+    }
+
+    body.portfolio nav ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 0 0;
+    }
+
+    body.portfolio nav ul.open {
+        display: flex;
+    }
+
+    body.portfolio nav ul a {
+        display: block;
+        padding: 10px;
+    }
+
+    body.portfolio .hero {
+        min-height: auto;
+    }
+
+    body.portfolio .hero-contenu {
+        width: calc(100% - 32px);
+        padding: 105px 0 55px;
+    }
+
+    body.portfolio .hero-photo {
+        max-width: 255px;
+    }
+
+    body.portfolio .hero-photo img {
+        height: 290px;
+    }
+
+    body.portfolio .hero-texte h1 {
+        font-size: 42px;
+    }
+
+    body.portfolio .hero-titre {
+        font-size: 21px;
+    }
+
+    body.portfolio .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.portfolio .section {
+        padding: 62px 0;
+    }
+
+    body.portfolio .section-contenu {
+        width: calc(100% - 32px);
+    }
+
+    body.portfolio .section-titre h2 {
+        font-size: 34px;
+    }
+
+    body.portfolio .apropos-texte {
+        padding: 25px;
+    }
+
+
+
+    body.portfolio .timeline-carte,
+    body.portfolio .projet-carte,
+    body.portfolio .contact-carte {
+        padding: 24px;
+    }
+
+    body.portfolio .experiences-carte {
+        padding: 0;
+    }
+
+    body.portfolio .experience-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 22px 22px 22px 26px;
+    }
+
+    body.portfolio .experience-logo {
+        grid-column: 1;
+        justify-self: start;
+        margin-top: 8px;
+    }
+
+    body.portfolio .experience-date {
+        color: var(--gold);
+    }
+
+    body.portfolio .experience-card:nth-child(even) .experience-date {
+        color: var(--navy);
+    }
+
+    body.portfolio .projet-images img {
+        height: 145px;
+    }
+}
