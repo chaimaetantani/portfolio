@@ -5,159 +5,498 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV de Chaimae Tantani</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        body.page-cv {
+            margin: 0;
+            background: #f6f1e7;
+            color: #26364a;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        body.page-cv * {
+            box-sizing: border-box;
+        }
+
+        body.page-cv .cv-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: none;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0f2344;
+        }
+
+        body.page-cv .cv-top-name {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        body.page-cv .cv-top-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        body.page-cv .cv-top-links a {
+            color: #c9a45c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        body.page-cv .cv-shell {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            gap: 28px;
+            width: calc(100% - 48px);
+            max-width: 1100px;
+            margin: 0 auto 45px;
+        }
+
+        body.page-cv .cv-profile-card,
+        body.page-cv .cv-main-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(15,35,68,.09);
+        }
+
+        body.page-cv .cv-profile-card {
+            align-self: start;
+            padding: 32px;
+            text-align: center;
+        }
+
+        body.page-cv .cv-photo {
+            display: block;
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 22px;
+            border: 5px solid #c9a45c;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        body.page-cv .cv-profile-card h1 {
+            margin: 0 0 10px;
+            color: #0f2344;
+            font-size: 26px;
+        }
+
+        body.page-cv .cv-profile-title {
+            color: #17365d;
+            font-weight: bold;
+            line-height: 1.45;
+        }
+
+        body.page-cv .cv-location {
+            color: #c9a45c;
+            font-weight: bold;
+        }
+
+        body.page-cv .cv-profile-text {
+            margin-top: 22px;
+            color: #657184;
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        body.page-cv .cv-downloads {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        body.page-cv .btn-cv {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 0;
+            border-radius: 6px;
+            background: #0f2344;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        body.page-cv .btn-cv:last-child {
+            background: #c9a45c;
+            color: #0f2344;
+        }
+
+        body.page-cv .cv-main-card {
+            padding: 32px;
+        }
+
+        body.page-cv .cv-main-heading {
+            margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #c9a45c;
+        }
+
+        body.page-cv .cv-main-heading span {
+            color: #c9a45c;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        body.page-cv .cv-main-heading h2 {
+            margin: 6px 0 0;
+            color: #0f2344;
+            font-size: 38px;
+        }
+
+        body.page-cv .cv-section {
+            margin-top: 30px;
+        }
+
+        body.page-cv .cv-section > h2 {
+            margin: 0 0 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0f2344;
+            color: #0f2344;
+            font-size: 22px;
+        }
+
+        body.page-cv .cv-experience,
+        body.page-cv .cv-formation {
+            margin-bottom: 18px;
+            padding: 18px 20px;
+            border-left: 5px solid #c9a45c;
+            background: #fffaf1;
+        }
+
+        body.page-cv .cv-experience:nth-of-type(even),
+        body.page-cv .cv-formation:nth-of-type(even) {
+            border-left-color: #0f2344;
+        }
+
+        body.page-cv .cv-experience h3,
+        body.page-cv .cv-formation h3 {
+            margin: 0 0 8px;
+            color: #0f2344;
+            font-size: 15px;
+        }
+
+        body.page-cv .cv-experience p,
+        body.page-cv .cv-experience li,
+        body.page-cv .cv-formation h3 {
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        body.page-cv .cv-experience ul,
+        body.page-cv .cv-section ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+
+        body.page-cv .cv-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        body.page-cv .cv-tags span {
+            padding: 8px 12px;
+            border-radius: 20px;
+            background: #f6f1e7;
+            color: #0f2344;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        body.page-cv .cv-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        body.page-cv .cv-two-columns h2 {
+            margin-top: 0;
+        }
+
+        body.page-cv .cv-contact {
+            list-style: none;
+            padding: 0;
+        }
+
+        body.page-cv .cv-contact a {
+            color: #0f2344;
+        }
+
+        body.page-cv .cv-footer {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: none;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0f2344;
+            color: white;
+            font-size: 16px;
+        }
+
+        body.page-cv .cv-footer p {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        body.page-cv .cv-footer a {
+            color: #c9a45c;
+            font-weight: bold;
+        }
+
+        body.page-cv .cv-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 20px;
+            background: #0f2344;
+            color: white;
+            font-size: 16px;
+        }
+
+        body.page-cv .cv-bar strong,
+        body.page-cv .cv-bar p {
+            margin: 0;
+            color: white;
+            font-size: 16px;
+        }
+
+        body.page-cv .cv-bar a {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 5px;
+            background: #c9a45c;
+            color: #0f2344;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        @media print {
+            body.page-cv .cv-bar {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            body.page-cv .cv-shell {
+                grid-template-columns: 1fr;
+            }
+
+            body.page-cv .cv-profile-card {
+                width: 100%;
+            }
+
+            body.page-cv .cv-two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body.page-cv .cv-topbar {
+                width: 100%;
+                padding: 20px;
+                background: #0f2344;
+            }
+
+            body.page-cv .cv-top-name {
+                font-size: 20px;
+            }
+
+            body.page-cv .cv-shell {
+                width: calc(100% - 24px);
+                gap: 16px;
+            }
+
+            body.page-cv .cv-profile-card,
+            body.page-cv .cv-main-card {
+                padding: 24px 18px;
+            }
+
+            body.page-cv .cv-main-heading h2 {
+                font-size: 30px;
+            }
+
+            body.page-cv .cv-footer {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+        }
+    </style>
 </head>
 <body class="page-cv">
-    <nav class="cv-actions" aria-label="Actions du CV">
-        <button type="button" class="btn-cv" onclick="generateCvPdf(event)">Télécharger le CV PDF</button>
-        <a class="btn-cv" href="CV_Chaimae_Tantani.docx" download>Télécharger le CV Word</a>
-        <a href="index.html">Retour au portfolio</a>
-    </nav>
+    <header class="cv-bar cv-bar-top">
+        <strong>CHAIMAE TANTANI</strong>
+        <a href="index.html">Portfolio</a>
+    </header>
 
-    <main class="cv-document">
-        <div class="cv-grille">
-            <aside class="cv-colonne-gauche">
-                <img class="cv-photo" src="images/photo.jpeg" alt="Photo de profil de Chaimae Tantani">
-                <section>
-                    <h2>Profil</h2>
-                    <p>Étudiante en Master Management Industriel et Ingénierie à l'ENSA de Fès, je gère aussi Maison Anoor, mon projet de bijoux en or. Motivée et rigoureuse, je souhaite mettre mes compétences en gestion des stocks et en amélioration des processus au service d'une entreprise.</p>
-                </section>
+    <main id="cv" class="cv-shell">
+        <aside class="cv-profile-card">
+            <img class="cv-photo" src="images/photo.jpeg" alt="Photo de profil de Chaimae Tantani">
+            <h1>Chaimae Tantani</h1>
+            <p class="cv-profile-title">Étudiante en Master Management Industriel et Ingénierie | Licence Professionnelle en Génie Industriel et Logistique</p>
+            <p class="cv-location">Fès, Maroc</p>
+            <div class="cv-downloads">
+                <button type="button" class="btn-cv" onclick="generateCvPdf(event)">Télécharger le CV PDF</button>
+                <a class="btn-cv" href="CV_Chaimae_Tantani.docx" download>Télécharger le CV Word</a>
+            </div>
+        </aside>
 
-                <section>
-                    <h2>Contact</h2>
-                    <ul class="cv-contact">
-                        <li>Email : <a href="mailto:chaimaetantani2@gmail.com">chaimaetantani2@gmail.com</a></li>
-                        <li>LinkedIn : <a href="https://www.linkedin.com/in/chaimae-tantani-03b7b319a/" target="_blank" rel="noopener">Chaimae Tantani</a></li>
-                        <li>Adresse : Lot Tghat, Fès</li>
-                    </ul>
-                </section>
+        <article class="cv-main-card">
+            <div class="cv-main-heading">
+                <span>Expérience &amp; formation</span>
+                <h2>Expérience &amp; formation</h2>
+            </div>
 
-                <section>
-                    <h2>Compétences</h2>
+            <section class="cv-section">
+                <h2>Expérience professionnelle</h2>
+                <article class="cv-experience">
+                    <h3>2020 - Présent : Gérante de Maison Anoor - Projet de bijoux en or</h3>
                     <ul>
-                        <li>Gestion des stocks</li>
-                        <li>Gestion des approvisionnements</li>
-                        <li>Optimisation des processus logistiques</li>
-                        <li>Calcul des coûts</li>
-                        <li>PDCA - 5S - QQOQCP - Ishikawa - 5 Pourquoi - DMAIC</li>
-                        <li>Organisation et planification</li>
-                        <li>Travail en équipe</li>
-                        <li>Analyse et résolution de problèmes</li>
-                        <li>Suivi des marchandises</li>
-                        <li>Contrôle des documents</li>
-                        <li>Rigueur et sens de l'organisation</li>
-                        <li>MS Office : Word, Excel et PowerPoint</li>
-                        <li>MS Project</li>
-                        <li>ERP E2</li>
+                        <li>Gérer le stock et assurer la présentation optimale des articles.</li>
+                        <li>Fidéliser la clientèle en offrant un service personnalisé et de qualité.</li>
+                        <li>Suivi administratif et comptable de la boutique.</li>
+                        <li>Garantie de la satisfaction client et traitement des réclamations.</li>
                     </ul>
-                </section>
+                </article>
+                <article class="cv-experience">
+                    <h3>Avril - Juin 2026 : Stage de fin d'études - CENTRELEC</h3>
+                    <p>Service logistique</p>
+                    <ul>
+                        <li>Étude et analyse des processus de gestion de stock.</li>
+                        <li>Proposition d'une solution d'intégration des PDA pour digitaliser les opérations logistiques.</li>
+                        <li>Réalisation d'une analyse des causes (QQOQCP, Ishikawa, 5 Pourquoi).</li>
+                        <li>Élaboration d'un plan d'action basé sur la méthode PDCA et les 5S afin d'améliorer la traçabilité et la fiabilité des stocks.</li>
+                    </ul>
+                </article>
+                <article class="cv-experience">
+                    <h3>Mars - Avril 2020 : Stage technique à la SNTL</h3>
+                    <p>Service facturation et administratif</p>
+                    <ul>
+                        <li>Préparation de la commande dans la société.</li>
+                        <li>Vérification et archivage des dossiers (bon de transport).</li>
+                        <li>Étude de cas : approche de retour documentaire.</li>
+                    </ul>
+                </article>
+                <article class="cv-experience">
+                    <h3>Avril - Mai 2019 : Stage technique au CHU</h3>
+                    <p>Service de la logistique et de maintenance</p>
+                    <ul>
+                        <li>Tâches internes entre les services de la DAFLM.</li>
+                        <li>Participation dans la procédure d'inventaire de stock.</li>
+                        <li>Saisie des bons de sortie.</li>
+                        <li>Étude de cas : problème de rupture de stock et classement des articles.</li>
+                    </ul>
+                </article>
+                <article class="cv-experience">
+                    <h3>Août 2018 : Stage d'observation à l'ONCF</h3>
+                    <p>Pôle fret et logistique et l'ACC&amp;O</p>
+                    <ul>
+                        <li>Relation entre le Pôle Fret et Logistique et l'agence commerciale centre et oriental.</li>
+                        <li>Les types de wagons et de trains.</li>
+                    </ul>
+                </article>
+                <article class="cv-experience">
+                    <h3>Juillet 2018 : Stage d'observation à l'ONEE</h3>
+                    <p>Service de secrétariat et bureau d'ordre</p>
+                    <ul>
+                        <li>Remplir les bordereaux à l'aide du logiciel Word.</li>
+                        <li>Classement et vérification des documents administratifs.</li>
+                    </ul>
+                </article>
+            </section>
 
-                <section>
+            <section class="cv-section">
+                <h2>Projet de fin d'études</h2>
+                <article class="cv-experience">
+                    <h3>2019 : Projet de fin d'études</h3>
+                    <p>Sous le thème « Gestion et optimisation de stock »</p>
+                    <ul>
+                        <li>Les outils et les méthodes de gestion des stocks.</li>
+                        <li>Étude de cas : problèmes liés à la gestion de stock au sein de « IMPEXTEAM ».</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="cv-section">
+                <h2>Formation</h2>
+                <article class="cv-formation">
+                    <h3>2026 - Présent : 1re année de Master Management Industriel et Ingénierie, ENSA de Fès</h3>
+                </article>
+                <article class="cv-formation">
+                    <h3>2025-2026 : Licence Professionnelle en Génie Industriel et Logistique, EST Casablanca</h3>
+                </article>
+                <article class="cv-formation">
+                    <h3>2017-2019 : DUT Gestion Logistique et Transport, EST Fès</h3>
+                </article>
+                <article class="cv-formation">
+                    <h3>2017 : Baccalauréat Sciences Physiques, Lycée Ibn Haytam, Fès</h3>
+                </article>
+            </section>
+
+            <section class="cv-section">
+                <h2>Compétences</h2>
+                <div class="cv-tags">
+                    <span>Gestion des stocks</span>
+                    <span>Gestion des approvisionnements</span>
+                    <span>Optimisation des processus logistiques</span>
+                    <span>Calcul des coûts</span>
+                    <span>PDCA - 5S - QQOQCP - Ishikawa - 5 Pourquoi - DMAIC</span>
+                    <span>Organisation et planification</span>
+                    <span>Travail en équipe</span>
+                    <span>Analyse et résolution de problèmes</span>
+                    <span>Suivi des marchandises</span>
+                    <span>Contrôle des documents</span>
+                    <span>Rigueur et sens de l'organisation</span>
+                    <span>MS Office : Word, Excel et PowerPoint</span>
+                    <span>MS Project</span>
+                    <span>ERP E2</span>
+                </div>
+            </section>
+
+            <section class="cv-section cv-two-columns">
+                <div>
                     <h2>Langues</h2>
                     <ul>
                         <li>Arabe : langue maternelle</li>
                         <li>Français : bon niveau</li>
                         <li>Anglais : niveau débutant</li>
                     </ul>
-                </section>
-            </aside>
-
-            <div class="cv-colonne-droite">
-                <header class="cv-entete">
-                    <h1>CHAIMAE TANTANI</h1>
-                    <p>Étudiante en Master Management Industriel et Ingénierie | Licence Professionnelle en Génie Industriel et Logistique</p>
-                </header>
-
-                <section>
-                    <h2>Formations et diplômes</h2>
-                    <article>
-                        <h3 class="formation-line"><span class="formation-date">2026 - Présent</span> : 1re année de Master Management Industriel et Ingénierie, ENSA de Fès</h3>
-                    </article>
-                    <article>
-                        <h3 class="formation-line"><span class="formation-date">2025-2026</span> : Licence Professionnelle en Génie Industriel et Logistique, EST Casablanca</h3>
-                    </article>
-                    <article>
-                        <h3 class="formation-line"><span class="formation-date">2017-2019</span> : DUT Gestion Logistique et Transport, EST Fès</h3>
-                    </article>
-                    <article>
-                        <h3 class="formation-line"><span class="formation-date">2017</span> : Baccalauréat Sciences Physiques, Lycée Ibn Haytam, Fès</h3>
-                    </article>
-                </section>
-
-                <section>
-                    <h2>Expériences professionnelles</h2>
-
-                    <article class="cv-experience">
-                        <h3>2020 - Présent : Gérante de Maison Anoor - Projet de bijoux en or</h3>
-                        <ul>
-                            <li>Gérer le stock et assurer la présentation optimale des articles.</li>
-                            <li>Fidéliser la clientèle en offrant un service personnalisé et de qualité.</li>
-                            <li>Suivi administratif et comptable de la boutique.</li>
-                            <li>Garantie de la satisfaction client et traitement des réclamations.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-experience">
-                        <h3>Avril - Juin 2026 : Stage de fin d'études - CENTRELEC</h3>
-                        <p>Service logistique</p>
-                        <ul>
-                            <li>Étude et analyse des processus de gestion de stock.</li>
-                            <li>Proposition d'une solution d'intégration des PDA pour digitaliser les opérations logistiques.</li>
-                            <li>Réalisation d'une analyse des causes (QQOQCP, Ishikawa, 5 Pourquoi).</li>
-                            <li>Élaboration d'un plan d'action basé sur la méthode PDCA et les 5S afin d'améliorer la traçabilité et la fiabilité des stocks.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-experience">
-                        <h3>Mars - Avril 2020 : Stage technique à la SNTL</h3>
-                        <p>Service facturation et administratif</p>
-                        <ul>
-                            <li>Préparation de la commande dans la société.</li>
-                            <li>Vérification et archivage des dossiers (bon de transport).</li>
-                            <li>Étude de cas : approche de retour documentaire.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-experience">
-                        <h3>Avril - Mai 2019 : Stage technique au CHU</h3>
-                        <p>Service de la logistique et de maintenance</p>
-                        <ul>
-                            <li>Tâches internes entre les services de la DAFLM.</li>
-                            <li>Participation dans la procédure d'inventaire de stock.</li>
-                            <li>Saisie des bons de sortie.</li>
-                            <li>Étude de cas : problème de rupture de stock et classement des articles.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-experience">
-                        <h3>2019 : Projet de fin d'études</h3>
-                        <p>Sous le thème « Gestion et optimisation de stock »</p>
-                        <ul>
-                            <li>Les outils et les méthodes de gestion des stocks.</li>
-                            <li>Étude de cas : problèmes liés à la gestion de stock au sein de « IMPEXTEAM ».</li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-experience">
-                        <h3>Août 2018 : Stage d'observation à l'ONCF</h3>
-                        <p>Pôle fret et logistique et l'ACC&amp;O</p>
-                        <ul>
-                            <li>Relation entre le Pôle Fret et Logistique et l'agence commerciale centre et oriental.</li>
-                            <li>Les types de wagons et de trains.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-experience">
-                        <h3>Juillet 2018 : Stage d'observation à l'ONEE</h3>
-                        <p>Service de secrétariat et bureau d'ordre</p>
-                        <ul>
-                            <li>Remplir les bordereaux à l'aide du logiciel Word.</li>
-                            <li>Classement et vérification des documents administratifs.</li>
-                        </ul>
-                    </article>
-                </section>
-            </div>
-        </div>
+                </div>
+                <div>
+                    <h2>Contact</h2>
+                    <ul class="cv-contact">
+                        <li>Email : <a href="mailto:chaimaetantani2@gmail.com">chaimaetantani2@gmail.com</a></li>
+                        <li>LinkedIn : <a href="https://www.linkedin.com/in/chaimae-tantani-03b7b319a/" target="_blank" rel="noopener">Chaimae Tantani</a></li>
+                        <li>Adresse : Lot Tghat, Fès</li>
+                    </ul>
+                </div>
+            </section>
+        </article>
     </main>
+
+    <footer class="cv-bar cv-bar-bottom">
+        <p>Chaimae Tantani · Génie Industriel et Logistique</p>
+        <a href="index.html">Retour au portfolio</a>
+    </footer>
+
     <script src="pdfkit.standalone.js"></script>
     <script src="blob-stream.js"></script>
     <script src="cv-pdf.js"></script>
