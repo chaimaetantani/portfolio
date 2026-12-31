@@ -701,6 +701,280 @@ img {
         padding: 55px 20px;
     }
 
+    /* Design CV carte */
+    body.page-cv {
+        background: #f6f1e7;
+        color: #26364a;
+    }
+
+    body.page-cv .cv-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 24px;
+    }
+
+    body.page-cv .cv-top-name {
+        color: #0f2344;
+        font-size: 28px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    body.page-cv .cv-top-links {
+        display: flex;
+        gap: 22px;
+    }
+
+    body.page-cv .cv-top-links a {
+        color: #0f2344;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    body.page-cv .cv-top-links a:last-child {
+        color: #c9a45c;
+    }
+
+    body.page-cv .cv-shell {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr);
+        gap: 28px;
+        width: calc(100% - 48px);
+        max-width: 1180px;
+        margin: 0 auto 45px;
+    }
+
+    body.page-cv .cv-profile-card,
+    body.page-cv .cv-main-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 10px 35px rgba(15,35,68,.09);
+    }
+
+    body.page-cv .cv-profile-card {
+        align-self: start;
+        padding: 38px 30px;
+        text-align: center;
+    }
+
+    body.page-cv .cv-photo {
+        width: 190px;
+        height: 190px;
+        margin: 0 auto 22px;
+        border: 6px solid #c9a45c;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    body.page-cv .cv-profile-card h1 {
+        margin: 0 0 10px;
+        color: #0f2344;
+        font-size: 28px;
+    }
+
+    body.page-cv .cv-profile-title {
+        color: #17365d;
+        font-weight: bold;
+        line-height: 1.45;
+    }
+
+    body.page-cv .cv-location {
+        color: #c9a45c;
+        font-weight: bold;
+    }
+
+    body.page-cv .cv-profile-text {
+        margin-top: 22px;
+        color: #657184;
+        line-height: 1.65;
+        text-align: left;
+    }
+
+    body.page-cv .cv-downloads {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    body.page-cv .btn-cv {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 6px;
+        background: #0f2344;
+        color: white;
+        font-family: inherit;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    body.page-cv .btn-cv:last-child {
+        background: #c9a45c;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-main-card {
+        padding: 38px;
+    }
+
+    body.page-cv .cv-main-heading {
+        margin-bottom: 26px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid #c9a45c;
+    }
+
+    body.page-cv .cv-main-heading span {
+        color: #c9a45c;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    body.page-cv .cv-main-heading h2 {
+        margin: 6px 0 0;
+        color: #0f2344;
+        font-size: 38px;
+    }
+
+    body.page-cv .cv-section {
+        margin-top: 30px;
+    }
+
+    body.page-cv .cv-section > h2 {
+        margin: 0 0 18px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #0f2344;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-experience,
+    body.page-cv .cv-formation {
+        margin-bottom: 18px;
+        padding: 18px 20px;
+        border-left: 5px solid #c9a45c;
+        background: #fffaf1;
+    }
+
+    body.page-cv .cv-experience:nth-of-type(even),
+    body.page-cv .cv-formation:nth-of-type(even) {
+        border-left-color: #0f2344;
+    }
+
+    body.page-cv .cv-experience h3,
+    body.page-cv .cv-formation h3 {
+        margin: 0 0 8px;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-experience p,
+    body.page-cv .cv-experience li,
+    body.page-cv .cv-formation h3 {
+        line-height: 1.55;
+    }
+
+    body.page-cv .cv-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    body.page-cv .cv-tags span {
+        padding: 8px 12px;
+        border-radius: 20px;
+        background: #f6f1e7;
+        color: #0f2344;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    body.page-cv .cv-two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    body.page-cv .cv-two-columns h2 {
+        margin-top: 0;
+    }
+
+    body.page-cv .cv-contact {
+        list-style: none;
+        padding: 0;
+    }
+
+    body.page-cv .cv-contact a {
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-footer {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 24px 35px;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-footer a {
+        color: #0f2344;
+        font-weight: bold;
+    }
+
+    @media (max-width: 900px) {
+        body.page-cv .cv-shell {
+            grid-template-columns: 1fr;
+        }
+
+        body.page-cv .cv-profile-card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        body.page-cv .cv-two-columns {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        body.page-cv .cv-topbar {
+            padding: 20px 16px;
+        }
+
+        body.page-cv .cv-top-name {
+            font-size: 20px;
+        }
+
+        body.page-cv .cv-shell {
+            width: calc(100% - 24px);
+            gap: 16px;
+        }
+
+        body.page-cv .cv-profile-card,
+        body.page-cv .cv-main-card {
+            padding: 24px 18px;
+        }
+
+        body.page-cv .cv-main-heading h2 {
+            font-size: 30px;
+        }
+
+        body.page-cv .cv-footer {
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+    }
+
     .apropos-entete h2 {
         font-size: 32px;
     }
@@ -1582,5 +1856,237 @@ body.portfolio footer {
 
     body.portfolio .projet-images img {
         height: 145px;
+    }
+}
+
+@media (min-width: 601px) {
+    body.page-cv {
+        background: #f6f1e7;
+        color: #26364a;
+    }
+
+    body.page-cv .cv-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 24px;
+    }
+
+    body.page-cv .cv-top-name {
+        color: #0f2344;
+        font-size: 28px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    body.page-cv .cv-top-links {
+        display: flex;
+        gap: 22px;
+    }
+
+    body.page-cv .cv-top-links a {
+        color: #0f2344;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    body.page-cv .cv-top-links a:last-child {
+        color: #c9a45c;
+    }
+
+    body.page-cv .cv-shell {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        width: calc(100% - 48px);
+        max-width: 1180px;
+        margin: 0 auto 45px;
+    }
+
+    body.page-cv .cv-profile-card,
+    body.page-cv .cv-main-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 10px 35px rgba(15,35,68,.09);
+    }
+
+    body.page-cv .cv-profile-card {
+        align-self: start;
+        padding: 38px 30px;
+        text-align: center;
+    }
+
+    body.page-cv .cv-photo {
+        width: 190px;
+        height: 190px;
+        margin: 0 auto 22px;
+        border: 6px solid #c9a45c;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    body.page-cv .cv-profile-card h1 {
+        margin: 0 0 10px;
+        color: #0f2344;
+        font-size: 28px;
+    }
+
+    body.page-cv .cv-profile-title {
+        color: #17365d;
+        font-weight: bold;
+        line-height: 1.45;
+    }
+
+    body.page-cv .cv-location {
+        color: #c9a45c;
+        font-weight: bold;
+    }
+
+    body.page-cv .cv-profile-text {
+        margin-top: 22px;
+        color: #657184;
+        line-height: 1.65;
+        text-align: left;
+    }
+
+    body.page-cv .cv-downloads {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    body.page-cv .btn-cv {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 6px;
+        background: #0f2344;
+        color: white;
+        font-family: inherit;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    body.page-cv .btn-cv:last-child {
+        background: #c9a45c;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-main-card {
+        padding: 38px;
+    }
+
+    body.page-cv .cv-main-heading {
+        margin-bottom: 26px;
+        padding-bottom: 18px;
+        border-bottom: 2px solid #c9a45c;
+    }
+
+    body.page-cv .cv-main-heading span {
+        color: #c9a45c;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    body.page-cv .cv-main-heading h2 {
+        margin: 6px 0 0;
+        color: #0f2344;
+        font-size: 38px;
+    }
+
+    body.page-cv .cv-section {
+        margin-top: 30px;
+    }
+
+    body.page-cv .cv-section > h2 {
+        margin: 0 0 18px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #0f2344;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-experience,
+    body.page-cv .cv-formation {
+        margin-bottom: 18px;
+        padding: 18px 20px;
+        border-left: 5px solid #c9a45c;
+        background: #fffaf1;
+    }
+
+    body.page-cv .cv-experience:nth-of-type(even),
+    body.page-cv .cv-formation:nth-of-type(even) {
+        border-left-color: #0f2344;
+    }
+
+    body.page-cv .cv-experience h3,
+    body.page-cv .cv-formation h3 {
+        margin: 0 0 8px;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-experience p,
+    body.page-cv .cv-experience li,
+    body.page-cv .cv-formation h3 {
+        line-height: 1.55;
+    }
+
+    body.page-cv .cv-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    body.page-cv .cv-tags span {
+        padding: 8px 12px;
+        border-radius: 20px;
+        background: #f6f1e7;
+        color: #0f2344;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    body.page-cv .cv-two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    body.page-cv .cv-contact {
+        list-style: none;
+        padding: 0;
+    }
+
+    body.page-cv .cv-contact a {
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-footer {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 24px 35px;
+        color: #0f2344;
+    }
+
+    body.page-cv .cv-footer a {
+        color: #0f2344;
+        font-weight: bold;
+    }
+}
+
+@media (min-width: 901px) {
+    body.page-cv .cv-shell {
+        grid-template-columns: 320px minmax(0, 1fr);
     }
 }
